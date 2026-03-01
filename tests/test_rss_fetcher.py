@@ -29,7 +29,7 @@ def test_fetch_articles_returns_list():
         _make_mock_entry("Article 2", "http://example.com/2", "Summary 2", "Sun, 28 Feb 2026"),
     ]
     mock_result = _make_mock_feed(entries)
-    with patch("feedparser.parse", return_value=mock_result):
+    with patch("rss_fetcher._parse_feed", return_value=mock_result):
         articles = fetch_all_articles(feeds, articles_per_feed=5)
     assert isinstance(articles, list)
     assert len(articles) == 2
@@ -42,7 +42,7 @@ def test_fetch_article_has_required_fields():
         _make_mock_entry("My Title", "http://example.com/1", "My summary", "Mon, 01 Mar 2026"),
     ]
     mock_result = _make_mock_feed(entries)
-    with patch("feedparser.parse", return_value=mock_result):
+    with patch("rss_fetcher._parse_feed", return_value=mock_result):
         articles = fetch_all_articles(feeds, articles_per_feed=5)
     article = articles[0]
     assert article["title"] == "My Title"
@@ -66,7 +66,7 @@ def test_failed_feed_is_skipped_gracefully():
             raise Exception("Connection timeout")
         return good_result
 
-    with patch("feedparser.parse", side_effect=fake_parse):
+    with patch("rss_fetcher._parse_feed", side_effect=fake_parse):
         articles = fetch_all_articles(feeds, articles_per_feed=5)
 
     # Should have articles from the good feed only — bad feed didn't crash the run
@@ -82,6 +82,6 @@ def test_respects_articles_per_feed_limit():
         for i in range(10)
     ]
     mock_result = _make_mock_feed(entries)
-    with patch("feedparser.parse", return_value=mock_result):
+    with patch("rss_fetcher._parse_feed", return_value=mock_result):
         articles = fetch_all_articles(feeds, articles_per_feed=3)
     assert len(articles) == 3

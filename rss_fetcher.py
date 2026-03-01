@@ -4,9 +4,20 @@
 # logs a warning and continues rather than crashing the whole run.
 
 import logging
+import urllib.request
 import feedparser
 
 logger = logging.getLogger(__name__)
+
+# Timeout in seconds for each individual feed request.
+# Prevents a slow or hanging feed from blocking the entire run.
+FEED_TIMEOUT = 10
+
+
+def _parse_feed(url: str) -> feedparser.FeedParserDict:
+    """Fetch and parse a single feed URL with a timeout."""
+    response = urllib.request.urlopen(url, timeout=FEED_TIMEOUT)
+    return feedparser.parse(response)
 
 
 def fetch_all_articles(feeds: list[dict], articles_per_feed: int = 5) -> list[dict]:
@@ -28,7 +39,7 @@ def fetch_all_articles(feeds: list[dict], articles_per_feed: int = 5) -> list[di
 
         try:
             logger.info(f"Fetching feed: {name} ({url})")
-            parsed = feedparser.parse(url)
+            parsed = _parse_feed(url)
 
             # feedparser sets bozo=True when the feed is malformed but still parseable.
             # We log it as a warning but continue processing whatever entries we got.

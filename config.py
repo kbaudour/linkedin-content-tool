@@ -33,8 +33,8 @@ RSS_FEEDS = [
         "url": "https://www.salesforce.com/blog/feed/",
     },
     {
-        "name": "Adobe Marketo Blog",
-        "url": "https://business.adobe.com/blog/rss",
+        "name": "HubSpot Marketing Blog",
+        "url": "https://blog.hubspot.com/marketing/rss.xml",
     },
     {
         "name": "HubSpot Operations Blog",
