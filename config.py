@@ -48,6 +48,14 @@ RSS_FEEDS = [
         "name": "PMI Blog",
         "url": "https://www.pmi.org/about/press-media/rss-feeds/projectmanagement",
     },
+    {
+        "name": "MO Pros",
+        "url": "https://marketingops.com/feed/",
+    },
+    {
+        "name": "Terminus Blog",
+        "url": "https://terminus.com/blog/feed/",
+    },
 ]
 
 # How many recent articles to fetch per feed

@@ -6,7 +6,7 @@ from unittest.mock import patch
 def test_rss_feeds_is_list_of_dicts():
     from config import RSS_FEEDS
     assert isinstance(RSS_FEEDS, list)
-    assert len(RSS_FEEDS) == 9
+    assert len(RSS_FEEDS) == 11
     for feed in RSS_FEEDS:
         assert "name" in feed
         assert "url" in feed
