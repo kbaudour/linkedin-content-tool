@@ -50,7 +50,7 @@ def _divider() -> dict:
     return {"object": "block", "type": "divider", "divider": {}}
 
 
-def _build_article_blocks(article: dict) -> list:
+def _build_article_blocks(article: dict) -> list[dict]:
     """
     Turn a single ranked article dict into a list of Notion content blocks.
     Each article gets a heading, then labeled paragraphs for each field.
@@ -76,7 +76,7 @@ def _build_article_blocks(article: dict) -> list:
 
 
 def create_digest_page(
-    ranked_articles: list,
+    ranked_articles: list[dict],
     api_key: str,
     database_id: str,
     run_date: Optional[date] = None,
