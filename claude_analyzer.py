@@ -13,11 +13,18 @@ logger = logging.getLogger(__name__)
 # ─── CLAUDE MODEL ──────────────────────────────────────────────────────────────
 CLAUDE_MODEL = "claude-opus-4-6"
 
+# ─── OUTPUT SETTINGS ──────────────────────────────────────────────────────────
+# Claude is asked for CANDIDATES_COUNT articles so the diversity filter has room
+# to enforce MAX_PER_SOURCE. The final output is always TARGET_RESULTS articles.
+TARGET_RESULTS = 10    # articles in the final digest
+MAX_PER_SOURCE = 2     # max articles from any single source in the final 10
+CANDIDATES_COUNT = 15  # how many Claude ranks before the diversity filter runs
+
 # ─── PROMPT ────────────────────────────────────────────────────────────────────
 # Edit this block to change how Claude scores and ranks articles.
 # The {articles_block} placeholder is filled in at runtime with the fetched articles.
 
-SYSTEM_PROMPT = """You are a content strategist helping a senior B2B marketing leader identify the best articles to inspire LinkedIn posts.
+SYSTEM_PROMPT = f"""You are a content strategist helping a senior B2B marketing leader identify the best articles to inspire LinkedIn posts.
 
 The user's profile:
 - PMP-certified Senior Marketing Technology Leader
@@ -33,10 +40,10 @@ Your scoring criteria (in priority order — weight them accordingly):
 4. Novelty — Fresh perspective, new tool, or emerging trend rather than well-worn topic?
 5. Timeliness — Tied to a current event or news cycle? (lowest weight — evergreen content is preferred)
 
-You must return a JSON array of the top 10 articles, ranked 1 (best) through 10. Return ONLY the JSON array — no markdown fences, no preamble, no explanation.
+You must return a JSON array of exactly {CANDIDATES_COUNT} articles, ranked 1 (best) through {CANDIDATES_COUNT}. Return ONLY the JSON array — no markdown fences, no preamble, no explanation.
 
 Each object in the array must have exactly these fields:
-- "rank": integer 1-10
+- "rank": integer 1-{CANDIDATES_COUNT}
 - "title": string — exact article title
 - "source": string — publication name
 - "summary": string — 2-3 sentences covering the key points
@@ -45,11 +52,13 @@ Each object in the array must have exactly these fields:
 - "hashtags": array of 3-5 strings, each starting with #
 """
 
-USER_PROMPT_TEMPLATE = """Here are the articles to score and rank:
+# NOTE: The "15" below must match CANDIDATES_COUNT above. Using .format() here so
+# {articles_block} is filled at call time — keep double braces if you add other f-string vars.
+USER_PROMPT_TEMPLATE = f"""Here are the articles to score and rank:
 
-{articles_block}
+{{articles_block}}
 
-Return the top 10 as a JSON array. Rank 1 is the best article for inspiring a LinkedIn post given the criteria above."""
+Return all {CANDIDATES_COUNT} as a JSON array, ranked best to worst. Rank 1 is the best article for inspiring a LinkedIn post given the criteria above. You must include exactly {CANDIDATES_COUNT} items."""
 
 
 def _format_articles_for_prompt(articles: list[dict]) -> str:
@@ -71,6 +80,33 @@ def _strip_json_fences(text: str) -> str:
     cleaned = re.sub(r"^```(?:json)?\s*", "", text.strip())
     cleaned = re.sub(r"\s*```$", "", cleaned)
     return cleaned.strip()
+
+
+def _apply_diversity_filter(
+    ranked: list[dict],
+    max_per_source: int = MAX_PER_SOURCE,
+    target_count: int = TARGET_RESULTS,
+) -> list[dict]:
+    """
+    Enforce source diversity: no single source appears more than max_per_source times.
+
+    Walks Claude's ranked candidates in order, skipping any article whose source
+    has already hit the cap. Stops once target_count articles are selected.
+    Re-numbers the 'rank' field 1 through N on the returned list.
+    """
+    source_counts: dict[str, int] = {}
+    result = []
+
+    for article in ranked:
+        source = article.get("source", "")
+        if source_counts.get(source, 0) < max_per_source:
+            result.append(article)
+            source_counts[source] = source_counts.get(source, 0) + 1
+        if len(result) == target_count:
+            break
+
+    # Re-number ranks sequentially after filtering (rank 1 = best remaining)
+    return [{**article, "rank": i} for i, article in enumerate(result, 1)]
 
 
 def analyze_articles(articles: list[dict], api_key: str) -> list[dict]:
@@ -122,5 +158,14 @@ def analyze_articles(articles: list[dict], api_key: str) -> list[dict]:
             f"Claude returned unparseable JSON. Parse error: {e}\n\nRaw response:\n{raw_text}"
         )
 
-    logger.info(f"Successfully ranked {len(ranked)} articles.")
+    logger.info(f"Claude returned {len(ranked)} candidates. Applying diversity filter...")
+    ranked = _apply_diversity_filter(ranked)
+
+    if len(ranked) < TARGET_RESULTS:
+        logger.warning(
+            f"Diversity filter returned only {len(ranked)} articles (target: {TARGET_RESULTS}). "
+            f"This can happen if fewer total articles were fetched than usual."
+        )
+
+    logger.info(f"Final digest: {len(ranked)} articles (max {MAX_PER_SOURCE} per source).")
     return ranked
