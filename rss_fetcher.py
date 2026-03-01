@@ -4,7 +4,7 @@
 # logs a warning and continues rather than crashing the whole run.
 
 import logging
-import urllib.request
+import requests
 import feedparser
 
 logger = logging.getLogger(__name__)
@@ -13,11 +13,21 @@ logger = logging.getLogger(__name__)
 # Prevents a slow or hanging feed from blocking the entire run.
 FEED_TIMEOUT = 10
 
+# Send a browser-like User-Agent so feeds that block bots return 200 instead of 403.
+_HEADERS = {
+    "User-Agent": (
+        "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) "
+        "AppleWebKit/537.36 (KHTML, like Gecko) "
+        "Chrome/120.0.0.0 Safari/537.36"
+    )
+}
+
 
 def _parse_feed(url: str) -> feedparser.FeedParserDict:
-    """Fetch and parse a single feed URL with a timeout."""
-    response = urllib.request.urlopen(url, timeout=FEED_TIMEOUT)
-    return feedparser.parse(response)
+    """Fetch and parse a single feed URL with a timeout and browser User-Agent."""
+    response = requests.get(url, headers=_HEADERS, timeout=FEED_TIMEOUT)
+    response.raise_for_status()
+    return feedparser.parse(response.content)
 
 
 def fetch_all_articles(feeds: list[dict], articles_per_feed: int = 5) -> list[dict]:

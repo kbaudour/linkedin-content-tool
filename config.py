@@ -53,8 +53,8 @@ RSS_FEEDS = [
         "url": "https://marketingops.com/feed/",
     },
     {
-        "name": "Terminus Blog",
-        "url": "https://terminus.com/blog/feed/",
+        "name": "G2 Marketing Solutions",
+        "url": "https://learn.g2.com/rss.xml",
     },
 ]
 
