@@ -63,7 +63,7 @@ TOP_N_ARTICLES = 10
 
 def _require_env(key: str) -> str:
     value = os.getenv(key)
-    if not value:
+    if not (value and value.strip()):
         raise ValueError(
             f"Required environment variable '{key}' is not set. "
             f"Add it to your .env file (local) or GitHub Secrets (CI)."

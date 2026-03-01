@@ -9,7 +9,6 @@
 # Stub values for all required env vars are set by default so that a bare
 # `import config` or `from config import RSS_FEEDS` always succeeds unless a
 # test explicitly deletes those vars via monkeypatch.
-import os
 import pytest
 from unittest.mock import patch
 
@@ -28,5 +27,6 @@ def patch_load_dotenv(monkeypatch):
     """
     for key, value in _STUB_ENV.items():
         monkeypatch.setenv(key, value)
-    with patch("dotenv.load_dotenv", return_value=False):
+    with patch("dotenv.load_dotenv", return_value=False), \
+         patch("config.load_dotenv", return_value=False):
         yield
