@@ -52,7 +52,7 @@ def fetch_all_articles(feeds: list[dict], articles_per_feed: int = 5) -> list[di
 
         except Exception as e:
             # Log the failure with full traceback context but keep going.
-            logger.error(f"Failed to fetch feed '{name}' ({url}): {e}")
+            logger.error(f"Failed to fetch feed '{name}' ({url}): {e}", exc_info=True)
             continue
 
     return all_articles
