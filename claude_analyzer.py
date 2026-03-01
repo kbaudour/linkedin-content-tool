@@ -87,6 +87,9 @@ def analyze_articles(articles: list[dict], api_key: str) -> list[dict]:
     Raises:
         ValueError: If Claude's response can't be parsed as JSON.
     """
+    if not articles:
+        raise ValueError("analyze_articles requires at least one article.")
+
     client = anthropic.Anthropic(api_key=api_key)
 
     articles_block = _format_articles_for_prompt(articles)
@@ -96,11 +99,16 @@ def analyze_articles(articles: list[dict], api_key: str) -> list[dict]:
 
     message = client.messages.create(
         model=CLAUDE_MODEL,
-        max_tokens=4096,
+        max_tokens=8192,
         system=SYSTEM_PROMPT,
         messages=[{"role": "user", "content": user_message}],
     )
 
+    if not message.content or not hasattr(message.content[0], "text"):
+        raise ValueError(
+            f"Claude returned an unexpected response structure. "
+            f"stop_reason={message.stop_reason!r}, content={message.content!r}"
+        )
     raw_text = message.content[0].text
     logger.info("Claude response received.")
 

@@ -88,3 +88,9 @@ def test_analyze_raises_on_invalid_json():
     with patch("claude_analyzer.anthropic.Anthropic", return_value=mock_client):
         with pytest.raises(ValueError, match="Claude returned unparseable JSON"):
             analyze_articles(SAMPLE_ARTICLES, api_key="fake-key")
+
+
+def test_analyze_raises_on_empty_articles():
+    from claude_analyzer import analyze_articles
+    with pytest.raises(ValueError, match="requires at least one article"):
+        analyze_articles([], api_key="fake-key")
