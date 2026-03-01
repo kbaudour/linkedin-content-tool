@@ -38,7 +38,7 @@ RSS_FEEDS = [
     },
     {
         "name": "HubSpot Operations Blog",
-        "url": "https://blog.hubspot.com/marketing/rss.xml",
+        "url": "https://blog.hubspot.com/service/rss.xml",
     },
     {
         "name": "Atlassian Blog",
