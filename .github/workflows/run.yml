@@ -1,0 +1,45 @@
+# .github/workflows/run.yml
+# Runs the LinkedIn content digest pipeline on a schedule and on demand.
+# Requires three repository secrets: ANTHROPIC_API_KEY, NOTION_API_KEY, NOTION_DATABASE_ID.
+# See README.md for instructions on adding secrets to your repository.
+
+name: LinkedIn Content Digest
+
+on:
+  # Run every Monday and Thursday at 8am UTC
+  schedule:
+    - cron: "0 8 * * 1,4"
+
+  # Allow manual triggering from the GitHub Actions tab
+  workflow_dispatch:
+
+jobs:
+  run-digest:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Cache pip dependencies
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/pip
+          key: ${{ runner.os }}-pip-${{ hashFiles('requirements.txt') }}
+          restore-keys: |
+            ${{ runner.os }}-pip-
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run digest pipeline
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          NOTION_API_KEY: ${{ secrets.NOTION_API_KEY }}
+          NOTION_DATABASE_ID: ${{ secrets.NOTION_DATABASE_ID }}
+        run: python main.py
