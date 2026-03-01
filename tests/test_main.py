@@ -1,6 +1,11 @@
 # tests/test_main.py
 import pytest
-from unittest.mock import patch, MagicMock
+from unittest.mock import patch
+
+import os
+os.environ.setdefault("ANTHROPIC_API_KEY", "fake-for-testing")
+os.environ.setdefault("NOTION_API_KEY", "fake-for-testing")
+os.environ.setdefault("NOTION_DATABASE_ID", "fake-for-testing")
 
 
 def test_main_happy_path_logs_success(caplog):
@@ -17,7 +22,6 @@ def test_main_happy_path_logs_success(caplog):
 
         mock_config.RSS_FEEDS = [{"name": "Test", "url": "http://example.com/feed"}]
         mock_config.ARTICLES_PER_FEED = 5
-        mock_config.TOP_N_ARTICLES = 10
         mock_config.ANTHROPIC_API_KEY = "fake-anthropic"
         mock_config.NOTION_API_KEY = "fake-notion"
         mock_config.NOTION_DATABASE_ID = "fake-db"
@@ -25,6 +29,9 @@ def test_main_happy_path_logs_success(caplog):
         with caplog.at_level(logging.INFO):
             from main import run
             run()
+
+        assert "https://notion.so/new-page" in caplog.text
+        assert "Run complete" in caplog.text
 
     mock_fetch.assert_called_once()
     mock_analyze.assert_called_once()
@@ -38,11 +45,11 @@ def test_main_exits_gracefully_on_fetch_failure():
 
         mock_config.RSS_FEEDS = []
         mock_config.ARTICLES_PER_FEED = 5
-        mock_config.TOP_N_ARTICLES = 10
         mock_config.ANTHROPIC_API_KEY = "fake"
         mock_config.NOTION_API_KEY = "fake"
         mock_config.NOTION_DATABASE_ID = "fake"
 
         from main import run
-        with pytest.raises(SystemExit):
+        with pytest.raises(SystemExit) as exc_info:
             run()
+        assert exc_info.value.code == 1
