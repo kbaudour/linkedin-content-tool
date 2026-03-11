@@ -56,6 +56,14 @@ RSS_FEEDS = [
         "name": "G2 Marketing Solutions",
         "url": "https://learn.g2.com/rss.xml",
     },
+    {
+        "name": "Agile Sherpas",
+        "url": "https://www.agilesherpas.com/blog/rss.xml",
+    },
+    {
+        "name": "MIT Sloan Management Review",
+        "url": "https://sloanreview.mit.edu/feed/",
+    },
 ]
 
 # How many recent articles to fetch per feed

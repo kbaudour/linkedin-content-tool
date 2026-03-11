@@ -37,7 +37,12 @@ def run():
     # ── Step 2: Rank with Claude ───────────────────────────────────────────────
     logger.info("=== Step 2: Ranking articles with Claude ===")
     try:
-        ranked = analyze_articles(articles, api_key=config.ANTHROPIC_API_KEY)
+        ranked = analyze_articles(
+            articles,
+            api_key=config.ANTHROPIC_API_KEY,
+            notion_api_key=config.NOTION_API_KEY,
+            notion_database_id=config.NOTION_DATABASE_ID,
+        )
     except Exception as e:
         logger.error(f"Claude analysis failed: {e}", exc_info=True)
         sys.exit(1)

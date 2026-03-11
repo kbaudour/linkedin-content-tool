@@ -6,9 +6,9 @@
 name: LinkedIn Content Digest
 
 on:
-  # Run every Monday and Thursday at 8am UTC
+  # Run every Monday at 8am UTC
   schedule:
-    - cron: "0 8 * * 1,4"
+    - cron: "0 8 * * 1"
 
   # Allow manual triggering from the GitHub Actions tab
   workflow_dispatch:
