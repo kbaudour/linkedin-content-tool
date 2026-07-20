@@ -1,0 +1,311 @@
+<!--
+  ============================================================================
+  UTM PRIMER CAROUSEL · Kyle Baudour · 7 slides, 1080x1350
+  Built from the linkedin-carousel skill's carousel-template.html.
+  Copy locked per approval; two required fixes applied (middot separators in
+  eyebrows, stacked non-dashed labels on slide 3); slide 6 composition
+  reordered (hero beat leads) as the approved optional cadence break. No
+  locked wording changed.
+  ============================================================================
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UTM Primer - Kyle Baudour</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Unbounded:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#181e18;
+  --surface:#1f271f;
+  --surface2:#232d23;
+  --border:#2a362b;
+  --border2:#3a4e3b;
+  --text:#edf2ed;
+  --text2:#a4baa5;
+  --muted:#5a7a5c;
+  --green:#209D50;
+  --green-d:#177A3E;
+  --gold:#daa420;
+  --font-display:'Unbounded',system-ui,sans-serif;
+  --font-body:'Inter',system-ui,sans-serif;
+  --font-mono:ui-monospace,'SF Mono',Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{margin:0;padding:0;background:#0c0f0c;}
+
+.stage{display:flex;flex-direction:column;align-items:center;gap:64px;padding:56px;background:#0c0f0c;min-height:100vh;}
+
+.slide{
+  position:relative;width:1080px;height:1350px;flex:none;overflow:hidden;
+  background:var(--bg);padding:84px 88px 72px;
+  display:flex;flex-direction:column;
+  font-family:var(--font-body);
+}
+
+.eyebrow{display:flex;align-items:center;gap:0;}
+.eyebrow .tag{font-family:var(--font-body);font-size:21px;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;line-height:1;white-space:nowrap;}
+.eyebrow .tag .n{color:var(--green);}
+.eyebrow .tag .lbl{color:var(--text2);}
+.eyebrow .rule{flex:1;height:1px;background:var(--border);margin-left:26px;}
+
+.body{flex:1;display:flex;flex-direction:column;justify-content:center;}
+
+.foot{display:flex;align-items:center;justify-content:space-between;font-family:var(--font-mono);font-size:19px;color:var(--muted);letter-spacing:0.04em;}
+.foot .fc{color:var(--text2);}
+
+.h{font-family:var(--font-display);font-weight:500;letter-spacing:-0.03em;color:var(--text);line-height:1.07;}
+.h.xl{font-weight:900;letter-spacing:-0.035em;}
+.lede{font-family:var(--font-body);font-weight:400;color:var(--text2);line-height:1.55;}
+.accent{color:var(--green);}
+.cream{color:var(--text);}
+
+.stat{font-family:var(--font-display);font-weight:900;line-height:0.9;letter-spacing:-0.04em;color:var(--text);}
+.stat .u{font-family:var(--font-display);font-weight:700;font-size:0.42em;letter-spacing:-0.02em;}
+
+.card{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:34px 34px;}
+.card.accent-l{border-left:4px solid var(--green);}
+.card.muted-l{border-left:4px solid var(--muted);}
+.klabel{font-family:var(--font-body);font-weight:700;font-size:16px;letter-spacing:0.13em;text-transform:uppercase;color:var(--text2);}
+.kbody{font-family:var(--font-body);font-weight:400;font-size:25px;line-height:1.45;color:var(--text2);}
+
+.callout{background:var(--surface2);border-left:4px solid var(--green);border-radius:0 14px 14px 0;padding:26px 32px;font-family:var(--font-body);font-size:27px;line-height:1.45;color:var(--text2);}
+.callout .cream{color:var(--text);font-weight:600;}
+
+.brandline{display:flex;align-items:center;gap:16px;font-family:var(--font-mono);font-size:22px;font-weight:500;letter-spacing:0.16em;text-transform:uppercase;color:var(--text2);}
+.brandline .tick{width:34px;height:5px;background:var(--gold);border-radius:2px;}
+
+.wordmark{display:flex;align-items:baseline;gap:20px;}
+.wordmark .kb{font-family:var(--font-display);font-weight:900;font-size:46px;color:var(--text);letter-spacing:-0.02em;line-height:1;}
+.wordmark .url{font-family:var(--font-body);font-weight:400;font-size:26px;color:var(--text2);line-height:1;}
+
+/* slide 3 anatomy */
+.linkbox{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:30px 32px;}
+.linkbox .mono{font-family:var(--font-mono);font-size:23px;line-height:1.5;word-break:break-all;color:var(--text2);}
+.linkbox .mono .val{color:var(--text);font-weight:600;}
+.linkbox .seg{display:inline-block;border-bottom:2px solid var(--border2);padding-bottom:3px;}
+.anatgrid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:20px;margin-top:8px;}
+.anatgrid .card{padding:26px 22px;}
+.anatgrid .kbody{font-size:21px;margin-top:10px;}
+
+/* tag glyphs (slides 4 + 5) */
+.tag-icon g{transform-origin:center;}
+
+/* print -> carousel PDF (1080 x 1350 per page) */
+@media print{
+  @page{size:1080px 1350px;margin:0;}
+  html,body{margin:0!important;padding:0!important;background:#181e18!important;}
+  *{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important;}
+  .stage{display:block!important;background:#181e18!important;padding:0!important;gap:0!important;min-height:0!important;}
+  .slide{break-after:page;break-inside:avoid;margin:0!important;}
+  .slide:last-child{break-after:auto;}
+}
+</style>
+</head>
+<body>
+<div class="stage">
+
+  <!-- ===== SLIDE 01 - COVER / HOOK ===== -->
+  <section class="slide" data-screen-label="Slide 01">
+    <div class="brandline"><span class="tick"></span>A plain-English primer</div>
+    <div class="body" style="justify-content:center;gap:36px;">
+      <p class="lede" style="font-size:32px;max-width:780px;">The tools didn't get more complicated this year.</p>
+      <div>
+        <h1 class="h xl" style="font-size:112px;color:var(--gold);">The stakes did.</h1>
+        <div style="width:140px;height:2px;background:var(--gold);margin-top:22px;"></div>
+      </div>
+      <p class="lede" style="font-size:31px;max-width:740px;color:var(--text2);">One small habit decides whether your data tells the truth. Here's the plain version, no assumed vocabulary.</p>
+    </div>
+    <div class="foot" style="align-items:center;">
+      <span style="font-family:var(--font-body);font-weight:600;font-size:27px;color:var(--text);">Swipe through <span style="color:var(--gold);">→</span></span>
+      <span class="fc">01 / 07</span>
+    </div>
+  </section>
+
+  <!-- ===== SLIDE 02 - DEFINITION ===== -->
+  <section class="slide" data-screen-label="Slide 02">
+    <div class="eyebrow"><div class="tag"><span class="n">02</span><span class="lbl"> · THE DEFINITION</span></div><div class="rule"></div></div>
+    <div class="body" style="gap:38px;">
+      <div style="display:flex;align-items:baseline;gap:18px;">
+        <div class="stat" style="font-size:66px;">UTM</div>
+        <div class="klabel">three letters, one job</div>
+      </div>
+      <div>
+        <h2 class="h" style="font-size:58px;">A tag you add to a link.</h2>
+        <p class="lede" style="font-size:34px;margin-top:18px;color:var(--text);font-weight:600;">That's the whole concept.</p>
+      </div>
+      <div class="linkbox" style="padding:28px 32px;">
+        <div style="display:flex;align-items:center;gap:18px;">
+          <svg width="34" height="34" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg" style="flex:none;">
+            <g transform="rotate(45 30 30)">
+              <rect x="10" y="10" width="40" height="40" rx="7" fill="none" stroke="#5a7a5c" stroke-width="4" stroke-dasharray="7 7"/>
+            </g>
+          </svg>
+          <div class="mono" style="font-size:22px;color:var(--text2);">kylebaudour.com/blog/</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:14px;padding:10px 0 10px 10px;color:var(--muted);font-family:var(--font-display);font-weight:700;font-size:22px;">+</div>
+        <div style="display:flex;align-items:center;gap:18px;">
+          <svg width="34" height="34" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg" style="flex:none;">
+            <g transform="rotate(45 30 30)">
+              <rect x="10" y="10" width="40" height="40" rx="7" fill="#209D50"/>
+              <circle cx="30" cy="18" r="3.4" fill="#181e18"/>
+            </g>
+          </svg>
+          <div class="mono" style="font-size:22px;color:var(--text2);">kylebaudour.com/blog/<span class="cream" style="font-weight:600;">?utm_source=linkedin</span></div>
+        </div>
+      </div>
+      <div class="callout">Everything after this slide is just labeling which tag, and why. The tag's only job is telling your analytics tool where the click came from.</div>
+    </div>
+    <div class="foot"><span>kylebaudour.com</span><span class="fc">02 / 07</span></div>
+  </section>
+
+  <!-- ===== SLIDE 03 - ANATOMY (worked example) ===== -->
+  <section class="slide" data-screen-label="Slide 03">
+    <svg id="leaders-svg" style="position:absolute;inset:0;width:1080px;height:1350px;pointer-events:none;" viewBox="0 0 1080 1350">
+      <line x1="253" y1="556" x2="232" y2="764" stroke="#3a4e3b" stroke-width="1.5"/>
+      <circle cx="253" cy="556" r="3" fill="#3a4e3b"/>
+      <line x1="349" y1="604" x2="540" y2="764" stroke="#3a4e3b" stroke-width="1.5"/>
+      <circle cx="349" cy="604" r="3" fill="#3a4e3b"/>
+      <line x1="500" y1="651" x2="848" y2="764" stroke="#3a4e3b" stroke-width="1.5"/>
+      <circle cx="500" cy="651" r="3" fill="#3a4e3b"/>
+    </svg>
+    <div class="eyebrow"><div class="tag"><span class="n">03</span><span class="lbl"> · THE ANATOMY</span></div><div class="rule"></div></div>
+    <div class="body" style="gap:26px;">
+      <div>
+        <p class="lede" style="font-size:27px;">A definition only means something once you've seen it work.</p>
+        <h2 class="h" style="font-size:48px;margin-top:12px;">So here's one, labeled.</h2>
+      </div>
+      <div class="linkbox" style="margin-bottom:56px;">
+        <div class="mono" style="color:var(--text2);">kylebaudour.com/blog/?</div>
+        <div class="mono" style="margin-top:8px;"><span class="seg" id="seg-source">utm_source=<span class="val">linkedin</span></span>&amp;</div>
+        <div class="mono" style="margin-top:8px;margin-left:110px;"><span class="seg" id="seg-medium">utm_medium=<span class="val">social</span></span>&amp;</div>
+        <div class="mono" style="margin-top:8px;margin-left:220px;"><span class="seg" id="seg-campaign">utm_campaign=<span class="val">utm-primer</span></span></div>
+      </div>
+      <div class="anatgrid">
+        <div class="card" id="card-source">
+          <div class="klabel">Source</div>
+          <div class="kbody">linkedin. The platform the click came from.</div>
+        </div>
+        <div class="card" id="card-medium">
+          <div class="klabel">Medium</div>
+          <div class="kbody">social. The kind of channel it came from.</div>
+        </div>
+        <div class="card" id="card-campaign">
+          <div class="klabel">Campaign</div>
+          <div class="kbody">utm-primer. The specific push behind it.</div>
+        </div>
+      </div>
+      <div class="callout" style="font-size:24px;padding:22px 28px;">Two more parameters exist, term and content, for finer tracking. These three cover most of what you'll ever need.</div>
+    </div>
+    <div class="foot"><span>kylebaudour.com</span><span class="fc">03 / 07</span></div>
+  </section>
+
+  <!-- ===== SLIDE 04 - FAILURE MODE ===== -->
+  <section class="slide" data-screen-label="Slide 04">
+    <div class="eyebrow"><div class="tag"><span class="n">04</span><span class="lbl"> · WITHOUT IT</span></div><div class="rule"></div></div>
+    <div class="body" style="gap:40px;">
+      <div>
+        <p class="lede" style="font-size:28px;">Leave the tag off and the link still works. The click still lands.</p>
+        <h2 class="h" style="font-size:54px;margin-top:14px;">Your analytics just stops knowing why.</h2>
+      </div>
+      <div>
+        <div class="klabel" style="margin-bottom:10px;">Source / medium</div>
+        <div class="card" style="padding:0;overflow:hidden;">
+          <div style="display:grid;grid-template-columns:64px 1fr;align-items:center;padding:22px 28px;border-bottom:1px solid var(--border);border-left:4px solid var(--green);">
+            <svg class="tag-icon" width="34" height="34" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg">
+              <g transform="rotate(45 30 30)">
+                <rect x="14" y="14" width="32" height="32" rx="6" fill="#209D50"/>
+                <circle cx="30" cy="20" r="3" fill="#181e18"/>
+              </g>
+            </svg>
+            <div class="kbody" style="font-size:26px;color:var(--text);font-weight:600;">LinkedIn / Social</div>
+          </div>
+          <div style="display:grid;grid-template-columns:64px 1fr;align-items:center;padding:22px 28px;border-left:4px solid var(--muted);">
+            <svg class="tag-icon" width="34" height="34" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg">
+              <g transform="rotate(45 30 30)">
+                <rect x="14" y="14" width="32" height="32" rx="6" fill="none" stroke="#5a7a5c" stroke-width="3" stroke-dasharray="6 6"/>
+              </g>
+            </svg>
+            <div class="kbody" style="font-size:26px;color:var(--muted);">(direct) / (none)</div>
+          </div>
+        </div>
+      </div>
+      <div class="callout">That visit gets filed under direct, or none. Not an error. Just unlabeled.<br><span class="cream" style="font-weight:600;">Now you're guessing which effort actually worked.</span></div>
+    </div>
+    <div class="foot"><span>kylebaudour.com</span><span class="fc">04 / 07</span></div>
+  </section>
+
+  <!-- ===== SLIDE 05 - THE AI TURN (qualitative only) ===== -->
+  <section class="slide" data-screen-label="Slide 05">
+    <div class="eyebrow"><div class="tag"><span class="n">05</span><span class="lbl"> · THE AI TURN</span></div><div class="rule"></div></div>
+    <div class="body" style="gap:40px;">
+      <div>
+        <p class="lede" style="font-size:28px;">UTMs only govern the links you tag yourself.</p>
+        <h2 class="h" style="font-size:54px;margin-top:14px;">AI-driven traffic often arrives with none.</h2>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:20px;">
+        <div style="display:grid;grid-template-columns:1fr 64px 1fr;align-items:center;gap:16px;">
+          <div class="kbody" style="font-size:23px;text-align:right;">a link you tag</div>
+          <svg class="tag-icon" width="40" height="40" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg" style="margin:0 auto;">
+            <g transform="rotate(45 30 30)">
+              <rect x="14" y="14" width="32" height="32" rx="6" fill="#a4baa5"/>
+              <circle cx="30" cy="20" r="3" fill="#181e18"/>
+            </g>
+          </svg>
+          <div class="kbody" style="font-size:23px;">analytics knows: <span class="cream" style="font-weight:600;">LinkedIn</span></div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 64px 1fr;align-items:center;gap:16px;">
+          <div class="kbody" style="font-size:23px;text-align:right;color:var(--muted);">a link AI surfaces</div>
+          <svg class="tag-icon" width="40" height="40" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg" style="margin:0 auto;">
+            <g transform="rotate(45 30 30)">
+              <rect x="14" y="14" width="32" height="32" rx="6" fill="none" stroke="#5a7a5c" stroke-width="3" stroke-dasharray="6 6"/>
+            </g>
+          </svg>
+          <div class="kbody" style="font-size:23px;color:var(--muted);">analytics sees: <span style="font-weight:600;">(direct)</span></div>
+        </div>
+      </div>
+      <div>
+        <p class="lede" style="font-size:26px;color:var(--text2);">A recommendation from a chatbot. A link surfaced in an AI search summary. Neither one reliably carries a tag.</p>
+        <p class="lede" style="font-size:28px;margin-top:14px;color:var(--text);font-weight:600;">It just shows up looking like direct traffic, or no traffic at all.</p>
+      </div>
+      <div class="callout">A machine analyzing your data has no idea what's missing. It sees a gap and reports around it.</div>
+    </div>
+    <div class="foot"><span>kylebaudour.com</span><span class="fc">05 / 07</span></div>
+  </section>
+
+  <!-- ===== SLIDE 06 - THE REFRAME (cadence break: hero beat leads, per approval) ===== -->
+  <section class="slide" data-screen-label="Slide 06">
+    <div class="eyebrow"><div class="tag"><span class="n">06</span><span class="lbl"> · THE REFRAME</span></div><div class="rule"></div></div>
+    <div class="body" style="gap:44px;">
+      <h2 class="h xl" style="font-size:66px;line-height:1.14;">Clean labels aren't busywork. <span class="accent">They're the leverage point.</span></h2>
+      <div>
+        <p class="lede" style="font-size:27px;">When a person read the reports, a mislabeled visit was a minor annoyance.</p>
+        <p class="lede" style="font-size:27px;margin-top:10px;">When a machine reads them, it's a wrong conclusion wearing a confident tone.</p>
+      </div>
+      <div class="callout">The machine doesn't know your data is incomplete. It just tells you a story using whatever labels you gave it. <span class="cream">Give it clean ones, and the story gets closer to true.</span></div>
+    </div>
+    <div class="foot"><span>kylebaudour.com</span><span class="fc">06 / 07</span></div>
+  </section>
+
+  <!-- ===== SLIDE 07 - BRIDGE / CLOSE ===== -->
+  <section class="slide" data-screen-label="Slide 07">
+    <div class="eyebrow"><div class="tag"><span class="n">07</span><span class="lbl"> · THE HARDER QUESTION</span></div><div class="rule"></div></div>
+    <div class="body" style="justify-content:center;gap:34px;">
+      <div>
+        <p class="lede" style="font-size:29px;">Say every label is correct. Source, medium, campaign, all clean, all accurate.</p>
+        <h2 class="h" style="font-size:60px;margin-top:16px;">The numbers can still lie to you.</h2>
+      </div>
+      <p class="lede" style="font-size:28px;">Getting the tracking right is step one. The harder problem shows up after, when the data is clean and the read is still wrong.</p>
+    </div>
+    <div class="foot" style="align-items:flex-end;">
+      <div class="wordmark"><span class="kb" style="color:var(--gold);">kb</span><span class="url">kylebaudour.com <span style="color:var(--gold);">→</span></span></div>
+      <span class="fc">07 / 07</span>
+    </div>
+  </section>
+
+</div>
+</body>
+</html>
